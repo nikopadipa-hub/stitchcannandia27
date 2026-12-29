@@ -252,6 +252,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </article>
 
+      <!-- Interactive Pain Question Card (shown when pain is not yet mentioned) -->
+      <section id="pain-question-card" hidden aria-label="Pregunta sobre dolor" class="rounded-xl bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">help</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              ¿Presentas dolor localizado?
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm whitespace-nowrap">
+            Uso tópico
+          </span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Si sientes dolor articular, muscular o localizado, te recomendamos complementar tu espectro con nuestra Crema Antiinflamatoria y Analgésica (60 ml · S/ 70).
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="confirm-pain-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-md">Sí, tengo dolor · Recomendar crema</span>
+          </button>
+        </div>
+      </section>
+
       <!-- Conditional Pain Relief Cream Card -->
       <article id="pain-cream-card" class="rounded-xl bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
         <div class="flex items-start gap-gutter-md">
@@ -330,7 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <img data-spectrum-img="tipo5" src="images/image_6.png" alt>
   </div>
 
-  <script data-stitch-original-script="254d02122f66dc7a===../../uploads/pagina1-6-30bcc0.png|||bfba58a4920e6d17===../../uploads/pagina1-7-55924e.png|||3c632ccce44e6943===../../uploads/pagina1-8-02196d.png|||d475531f2c87b1d3===../../uploads/pagina1-9-9d0d50.png|||4d5b20f8b365ca1b===../../uploads/pagina1-10-e0fa09.png">
+  <script data-stitch-original-script="4d5b20f8b365ca1b===../../uploads/pagina1-10-e0fa09.png|||d475531f2c87b1d3===../../uploads/pagina1-9-9d0d50.png|||0670c01fcf7fdf5b===../../uploads/pagina1-8-02196d.png|||254d02122f66dc7a===../../uploads/pagina1-6-30bcc0.png|||bfba58a4920e6d17===../../uploads/pagina1-7-55924e.png">
     (function () {
       var input = document.getElementById('symptom-input');
       var clearBtn = document.getElementById('clear-symptom-btn');
@@ -343,15 +367,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var oilTitle = document.getElementById('oil-title');
       var oilDesc = document.getElementById('oil-desc');
       var oilWaLink = document.getElementById('oil-wa-link');
+      var painQuestionCard = document.getElementById('pain-question-card');
+      var confirmPainBtn = document.getElementById('confirm-pain-btn');
       var painCreamCard = document.getElementById('pain-cream-card');
       var emptyState = document.getElementById('empty-symptom-state');
       var comboWaLink = document.getElementById('combo-wa-link');
+      var manualPainConfirmed = false;
 
       function normalize(str) {
         return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       }
 
       var rules = [
+        {
+          key: 'tipo5',
+          title: 'Espectro Tipo 5 · Oncológico',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAyYtcGgr5p8QUoMEkyda16cJZKuT-_sfZHt012l8Z9sm3xizzpTYsSdQTk8x3I1mitrAcGCoh7jHyLURGo78sJZVdJgOIVW0LwFaC3UNQwaCdwH2Kt5Nmw8KkO897nohOzVBjn1NHjhfP9_eQCdMV_lugpjXTjWQb4uBl_waQDQmLKXbB6elZ4KB-R0ydKUpPKGHUBBiHd2CK6l5z1zqWnpFbFl5Rfu3EGafDmYuzCNuHxO4cNMCJrtXt6',
+          desc: 'Acompañamiento empático y profesional durante procesos oncológicos, quimioterapia, apetito y control del dolor.',
+          keywords: ['cancer', 'oncologico', 'oncologia', 'quimioterapia', 'quimio', 'nauseas', 'vomitos', 'apetito', 'tumor', 'metastasis', 'leucemia', 'linfoma']
+        },
+        {
+          key: 'tipo4',
+          title: 'Espectro Tipo 4 · Antidegenerativo',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOqdC2_iUrpwvaaxHHzQbHQ9JwShgGMTimCJQ5nMQEkzGwqM6glCySWunER6gz3y07YIeR2gr5QGfnloBBB5WOZBR4PFfIcCSioo9qt304WzBh9wimqO9C0yxifX6SNgDdFuLbrMpztBLlc0fxoYMpvNFcKIgsiJ-kz33YhFTkN5BYSZNSGU7N_ZVAUy1YxcoY0k6C6Yt60y7dQgSeuzD2MG_mc3C2J1SOy7vrJoN9tnyWZUZ3y0v49yBD',
+          desc: 'Favorece la salud cardiovascular, respiratoria, digestiva y articular (lumbalgia, artrosis, colon irritable).',
+          keywords: ['lumbalgia', 'artrosis', 'corazon', 'presion', 'circulacion', 'colon', 'reflujo', 'epoc', 'glaucoma', 'cervicalgia']
+        },
+        {
+          key: 'tipo3',
+          title: 'Espectro Tipo 3 · Metabólico',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrA19yCqXkPJ1lcJ-mzymZfR6rCvQFwLIRWIYuJkKht0PjjBtDKm6FVb-mRgAFQAeO-aOVwnvKWtu6NlTjXGAhas5Nbvh5IYfKcjMjY1bl_zOhppYKOnyo-SWJdayrakaGdFwrDcAC4euls3IkPydTSqzc_qZBfOQFThQH9990D6zfWnhp_GcQe9jUZgfPXCh1gAKe-kxBNrgDXkGK_8wDva_Bit3_ZDQPJHJ8cIrY1rd1jJzEoi2QjIqTn3',
+          desc: 'Apoya el equilibrio metabólico, glucosa, función tiroidea y bienestar hormonal (SOP, endometriosis, menopausia).',
+          keywords: ['diabetes', 'insulina', 'glucosa', 'tiroides', 'hipotiroidismo', 'ovario', 'sop', 'endometriosis', 'menopausia', 'obesidad', 'hormonal']
+        },
         {
           key: 'tipo1',
           title: 'Espectro Tipo 1 · Neurológico',
@@ -365,27 +413,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           img: 'https://lh3.googleusercontent.com/aida/ALJJyrA5IpYP_exEzsghOGknTvG_XTrOy62IVluAdcdV0yYdsqF8o_FatLr2eoVJ-JTV5Tq1WIT7UsuVqu_Ps0XggzCjtRTbzrRqeVYw4PzSPWCEW7meADmQADGOGibhvQKia4njCEpBCCLcvF6qxfC_8mYskqD8YRqVoXgv_i1INHgOOF8H4l1C2R9lcg9RUR5qmnkONGJcMamRRaemu1IvWUknOYK80aLCnisXCEKitmPROGw5lEezFvkevq89',
           desc: 'Indicado para reducir la inflamación, aliviar el dolor crónico y acompañar procesos articulares y autoinmunes como artritis y fibromialgia.',
           keywords: ['artritis', 'fibromialgia', 'lupus', 'psoriasis', 'colitis', 'asma', 'inflamacion', 'dolor', 'muscular', 'articulaciones', 'rodilla', 'espalda']
-        },
-        {
-          key: 'tipo3',
-          title: 'Espectro Tipo 3 · Metabólico',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhapAFZ-tawEkDxkANOrz99Ad1UROK-3lU-Fbspn9hMAsbgaI1IwMLFM2YeC0KP30-CZDxPRM3vMKV8MP7Q0kVaB--4OIE7_Pug2rZPVKf_vLQ0lNjZgZ5GL4kYnw08EyPR4K8UQTigsXV2a3UizQ2hGDyObgnNHFpOq5u1-YzF4PfVZ_kpiNKr1VBckRvZL4fAUl7aGTnTq7uuSr4N-ADKhH3zSKdTYYHOrVAyg4M87y2n_zVHJjfSGO5',
-          desc: 'Apoya el equilibrio metabólico, glucosa, función tiroidea y bienestar hormonal (SOP, endometriosis, menopausia).',
-          keywords: ['diabetes', 'insulina', 'glucosa', 'tiroides', 'hipotiroidismo', 'ovario', 'sop', 'endometriosis', 'menopausia', 'obesidad', 'hormonal']
-        },
-        {
-          key: 'tipo4',
-          title: 'Espectro Tipo 4 · Antidegenerativo',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOqdC2_iUrpwvaaxHHzQbHQ9JwShgGMTimCJQ5nMQEkzGwqM6glCySWunER6gz3y07YIeR2gr5QGfnloBBB5WOZBR4PFfIcCSioo9qt304WzBh9wimqO9C0yxifX6SNgDdFuLbrMpztBLlc0fxoYMpvNFcKIgsiJ-kz33YhFTkN5BYSZNSGU7N_ZVAUy1YxcoY0k6C6Yt60y7dQgSeuzD2MG_mc3C2J1SOy7vrJoN9tnyWZUZ3y0v49yBD',
-          desc: 'Favorece la salud cardiovascular, respiratoria, digestiva y articular (lumbalgia, artrosis, colon irritable).',
-          keywords: ['lumbalgia', 'artrosis', 'corazon', 'presion', 'circulacion', 'colon', 'reflujo', 'epoc', 'glaucoma', 'cervicalgia']
-        },
-        {
-          key: 'tipo5',
-          title: 'Espectro Tipo 5 · Oncológico',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAyYtcGgr5p8QUoMEkyda16cJZKuT-_sfZHt012l8Z9sm3xizzpTYsSdQTk8x3I1mitrAcGCoh7jHyLURGo78sJZVdJgOIVW0LwFaC3UNQwaCdwH2Kt5Nmw8KkO897nohOzVBjn1NHjhfP9_eQCdMV_lugpjXTjWQb4uBl_waQDQmLKXbB6elZ4KB-R0ydKUpPKGHUBBiHd2CK6l5z1zqWnpFbFl5Rfu3EGafDmYuzCNuHxO4cNMCJrtXt6',
-          desc: 'Acompañamiento empático y profesional durante procesos oncológicos, quimioterapia, apetito y control del dolor.',
-          keywords: ['cancer', 'oncologico', 'quimioterapia', 'nauseas', 'vomitos', 'apetito', 'tumor']
         }
       ];
 
@@ -404,12 +431,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (q.length < 2) {
           resultsHeading.textContent = 'Busca tus síntomas';
           oilCard.setAttribute('hidden', '');
+          painQuestionCard.setAttribute('hidden', '');
           painCreamCard.setAttribute('hidden', '');
           emptyState.removeAttribute('hidden');
           return;
         }
 
-        var matched = rules[1];
+        var matched = rules[4];
         for (var i = 0; i < rules.length; i++) {
           var found = false;
           for (var k = 0; k < rules[i].keywords.length; k++) {
@@ -424,11 +452,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
 
-        var hasPain = false;
-        for (var p = 0; p < painWords.length; p++) {
-          if (q.indexOf(painWords[p]) !== -1) {
-            hasPain = true;
-            break;
+        var hasPain = manualPainConfirmed;
+        if (!hasPain) {
+          for (var p = 0; p < painWords.length; p++) {
+            if (q.indexOf(painWords[p]) !== -1) {
+              hasPain = true;
+              break;
+            }
           }
         }
 
@@ -445,17 +475,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         var comboMsg = 'Hola CANNANDIA, quiero tratar: ' + raw + '. Me interesa el ' + matched.title;
         if (hasPain) {
+          painQuestionCard.setAttribute('hidden', '');
           painCreamCard.removeAttribute('hidden');
           comboMsg += ' + Crema Antiinflamatoria y Analgésica (60 ml).';
         } else {
           painCreamCard.setAttribute('hidden', '');
+          painQuestionCard.removeAttribute('hidden');
           comboMsg += '.';
         }
         comboWaLink.href = 'https://wa.me/51984118322?text=' + encodeURIComponent(comboMsg);
       }
 
+      if (confirmPainBtn) {
+        confirmPainBtn.addEventListener('click', function () {
+          manualPainConfirmed = true;
+          updateResults();
+        });
+      }
+
       chips.forEach(function (chip) {
         chip.addEventListener('click', function () {
+          manualPainConfirmed = false;
           input.value = chip.getAttribute('data-query') || '';
           chips.forEach(function (c) {
             var selected = c === chip;
@@ -468,16 +508,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      input.addEventListener('input', updateResults);
+      input.addEventListener('input', function () {
+        manualPainConfirmed = false;
+        updateResults();
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         updateResults();
       });
       clearBtn.addEventListener('click', function () {
+        manualPainConfirmed = false;
         input.value = '';
         updateResults();
         input.focus();
       });
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var qParam = (urlParams.get('q') || '').trim();
+      if (qParam) {
+        input.value = qParam;
+        var normQ = normalize(qParam);
+        chips.forEach(function (c) {
+          var selected = normalize(c.getAttribute('data-query') || '') === normQ;
+          c.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          c.className = selected
+            ? 'quick-symptom-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change'
+            : 'quick-symptom-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high';
+        });
+        updateResults();
+      }
 
       if (window.location.pathname.indexOf('/screens/') === -1) {
         document.querySelectorAll('a[data-export-href]').forEach(function (a) {

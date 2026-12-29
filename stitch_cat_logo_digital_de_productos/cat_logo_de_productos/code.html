@@ -241,7 +241,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-md">Consultar recomendación por WhatsApp</span>
         </a>
 
-        <a href="../symptom-search/ResultadosPorSintomas.html" data-export-href="../resultados_de_b_squeda_por_s_ntomas/code.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+        <a id="rec-detail-link" href="../symptom-search/ResultadosPorSintomas.html" data-export-href="../resultados_de_b_squeda_por_s_ntomas/code.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[15px]" aria-hidden="true" data-original-icon="symptom">circle</span>
           <span data-design-text-token="label-sm">Ver resultados detallados por síntomas</span>
         </a>
@@ -659,6 +659,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var recOil = document.getElementById('rec-oil');
       var recCream = document.getElementById('rec-cream');
       var recWhatsappLink = document.getElementById('rec-whatsapp-link');
+      var recDetailLink = document.getElementById('rec-detail-link');
 
       var activeCategory = 'todos';
 
@@ -671,6 +672,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var symptomRules = [
         {
+          productName: 'Espectro Tipo 5 · Oncológico',
+          label: 'Espectro Tipo 5 · Oncológico (20 ml)',
+          reason: 'acompañamiento integral en procesos oncológicos, apetito y quimioterapia.',
+          keywords: ['cancer', 'oncologico', 'oncologia', 'quimioterapia', 'quimio', 'nauseas', 'vomitos', 'apetito', 'tumor', 'metastasis', 'leucemia', 'linfoma']
+        },
+        {
+          productName: 'Espectro Tipo 4 · Antidegenerativo',
+          label: 'Espectro Tipo 4 · Antidegenerativo (20 ml)',
+          reason: 'favorece la salud cardiovascular, respiratoria, digestiva y articular.',
+          keywords: ['corazon', 'presion', 'circulacion', 'cardiovascular', 'epoc', 'respiratoria', 'colon', 'reflujo', 'digestiva', 'artrosis', 'lumbalgia', 'cervicalgia', 'glaucoma', 'retinopatia', 'envejecimiento', 'antidegenerativo']
+        },
+        {
+          productName: 'Espectro Tipo 3 · Metabólico',
+          label: 'Espectro Tipo 3 · Metabólico (20 ml)',
+          reason: 'apoya el equilibrio metabólico, glucosa, tiroides y salud hormonal.',
+          keywords: ['diabetes', 'insulina', 'glucosa', 'obesidad', 'metabolico', 'tiroides', 'hipotiroidismo', 'ovario', 'sop', 'endometriosis', 'menopausia', 'osteoporosis', 'hormonal']
+        },
+        {
           productName: 'Espectro Tipo 1 · Neurológico',
           label: 'Espectro Tipo 1 · Neurológico (20 ml)',
           reason: 'ideal para el sistema nervioso, ansiedad, estrés, insomnio y migrañas.',
@@ -681,24 +700,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           label: 'Espectro Tipo 2 · Antiinflamatorio (20 ml)',
           reason: 'indicado para reducir inflamación, dolor crónico y procesos autoinmunes.',
           keywords: ['artritis', 'reumatoide', 'fibromialgia', 'lupus', 'psoriasis', 'asma', 'colitis', 'crohn', 'inflamacion', 'dolor', 'dolor cronico', 'postoperatorio', 'muscular', 'articulaciones', 'espalda', 'rodilla', 'antiinflamatorio', 'analgesico']
-        },
-        {
-          productName: 'Espectro Tipo 3 · Metabólico',
-          label: 'Espectro Tipo 3 · Metabólico (20 ml)',
-          reason: 'apoya el equilibrio metabólico, glucosa, tiroides y salud hormonal.',
-          keywords: ['diabetes', 'insulina', 'glucosa', 'obesidad', 'metabolico', 'tiroides', 'hipotiroidismo', 'ovario', 'sop', 'endometriosis', 'menopausia', 'osteoporosis', 'hormonal']
-        },
-        {
-          productName: 'Espectro Tipo 4 · Antidegenerativo',
-          label: 'Espectro Tipo 4 · Antidegenerativo (20 ml)',
-          reason: 'favorece la salud cardiovascular, respiratoria, digestiva y articular.',
-          keywords: ['corazon', 'presion', 'circulacion', 'cardiovascular', 'epoc', 'respiratoria', 'colon', 'reflujo', 'digestiva', 'artrosis', 'lumbalgia', 'cervicalgia', 'glaucoma', 'retinopatia', 'envejecimiento', 'antidegenerativo']
-        },
-        {
-          productName: 'Espectro Tipo 5 · Oncológico',
-          label: 'Espectro Tipo 5 · Oncológico (20 ml)',
-          reason: 'acompañamiento integral en procesos oncológicos, apetito y quimioterapia.',
-          keywords: ['cancer', 'oncologico', 'quimioterapia', 'nauseas', 'vomitos', 'apetito', 'tumor']
         }
       ];
 
@@ -751,8 +752,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             recCream.removeAttribute('hidden');
             waMsg += ' + Crema Antiinflamatoria y Analgésica (60 ml).';
           } else {
-            recCream.setAttribute('hidden', '');
+            recCream.textContent = '¿Presentas dolor localizado? Si hay dolor, podemos sumar nuestra Crema Antiinflamatoria y Analgésica (60 ml · S/ 70).';
+            recCream.removeAttribute('hidden');
             waMsg += '.';
+          }
+
+          if (recDetailLink) {
+            var qSuffix = '?q=' + encodeURIComponent(rawQuery);
+            var isExported = window.location.pathname.indexOf('/screens/') === -1;
+            var screenHref = '../symptom-search/ResultadosPorSintomas.html' + qSuffix;
+            var exportHref = '../resultados_de_b_squeda_por_s_ntomas/code.html' + qSuffix;
+            recDetailLink.setAttribute('data-export-href', exportHref);
+            recDetailLink.setAttribute('href', isExported ? exportHref : screenHref);
           }
 
           recWhatsappLink.href = 'https://wa.me/51984118322?text=' + encodeURIComponent(waMsg);
