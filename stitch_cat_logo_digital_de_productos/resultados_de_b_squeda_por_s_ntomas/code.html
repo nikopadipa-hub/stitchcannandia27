@@ -220,9 +220,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Primary Recommended Oil Card -->
       <article id="oil-result-card" class="rounded-xl bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-md">
         <div class="flex items-start gap-gutter-md">
-          <div class="w-24 h-24 rounded-md bg-light-surface-container-low overflow-hidden shrink-0">
+          <button type="button" class="open-lightbox-btn relative w-24 h-24 rounded-md bg-light-surface-container-low overflow-hidden shrink-0 focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Ampliar imagen del espectro a pantalla completa">
             <img id="oil-img" src="images/image_1.png" alt="Espectro Tipo 2 Antiinflamatorio CANNANDIA" class="w-full h-full object-cover object-[82%_40%]">
-          </div>
+            <span class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-light-on-surface/75 text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">zoom_in</span>
+            </span>
+          </button>
           <div class="flex-1 flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
               Aceite recomendado
@@ -279,9 +282,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Conditional Pain Relief Cream Card -->
       <article id="pain-cream-card" class="rounded-xl bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
         <div class="flex items-start gap-gutter-md">
-          <div class="w-24 h-24 rounded-md bg-light-surface-container-lowest overflow-hidden shrink-0">
+          <button type="button" class="open-lightbox-btn relative w-24 h-24 rounded-md bg-light-surface-container-lowest overflow-hidden shrink-0 focus-visible:outline-2 focus-visible:outline-light-primary" data-lightbox-title="Crema Antiinflamatoria y Analgésica · 60 ml" aria-label="Ampliar imagen de la crema analgésica a pantalla completa">
             <img src="images/image_2.png" alt="Crema Antiinflamatoria y Analgésica CANNANDIA de 60ml" class="w-full h-full object-cover">
-          </div>
+            <span class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-light-on-surface/75 text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">zoom_in</span>
+            </span>
+          </button>
           <div class="flex-1 flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
               Si hay dolor · Uso tópico
@@ -343,6 +349,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
+  </div>
+
+  <!-- Full-Screen Mobile Image Lightbox -->
+  <div id="image-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 bg-light-on-surface/95 flex flex-col justify-between p-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs">
+      <p id="lightbox-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary truncate">
+        CANNANDIA
+      </p>
+      <button id="close-lightbox-btn" type="button" aria-label="Cerrar imagen ampliada" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest/20 text-light-on-primary hover:bg-light-surface-container-lowest/30 shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="lightbox-stage" class="flex-1 flex items-center justify-center overflow-auto py-gutter-xs">
+      <img id="lightbox-img" src alt style="touch-action: pinch-zoom;" class="w-full h-full max-h-[724px] object-contain" data-stitch-vh="max-h-[724px]===max-h-[82vh]">
+    </div>
+    <p data-design-text-token="label-sm" class="text-center font-label text-label-sm text-light-on-primary/75 pb-gutter-xs">
+      Pellizca para hacer zoom · Toca ✕ para cerrar
+    </p>
   </div>
 
   <!-- Preloaded spectrum images so exported ZIPs resolve all 5 paths -->
@@ -537,6 +561,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         updateResults();
       }
+
+      var lightbox = document.getElementById('image-lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+      function openLightbox(src, title, alt) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || title || 'Imagen ampliada CANNANDIA';
+        lightboxTitle.textContent = title || 'CANNANDIA';
+        lightbox.removeAttribute('hidden');
+      }
+
+      function closeLightbox() {
+        lightbox.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('.open-lightbox-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var img = btn.querySelector('img');
+          if (!img) return;
+          var customTitle = btn.getAttribute('data-lightbox-title');
+          var titleText = customTitle || (document.getElementById('oil-title') ? document.getElementById('oil-title').textContent : img.alt);
+          openLightbox(img.src, titleText, img.alt);
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target.id === 'lightbox-stage') closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lightbox.hasAttribute('hidden')) closeLightbox();
+      });
 
       if (window.location.pathname.indexOf('/screens/') === -1) {
         document.querySelectorAll('a[data-export-href]').forEach(function (a) {

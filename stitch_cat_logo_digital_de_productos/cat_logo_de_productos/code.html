@@ -535,7 +535,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <figure class="rounded-md bg-light-surface-container-lowest overflow-hidden flex flex-col">
-          <img src="images/image_9.png" alt="Guía visual de los 5 Espectros CANNANDIA: Tipo 1 Neurológico, Tipo 2 Antiinflamatorio, Tipo 3 Metabólico, Tipo 4 Antidegenerativo y Tipo 5 Oncológico" class="w-full h-auto object-contain">
+          <button type="button" class="open-lightbox-btn relative w-full text-left focus-visible:outline-2 focus-visible:outline-light-primary group" data-lightbox-title="Guía de los 5 Espectros CANNANDIA" aria-label="Ampliar guía visual de los 5 Espectros CANNANDIA a pantalla completa">
+            <img src="images/image_9.png" alt="Guía visual de los 5 Espectros CANNANDIA: Tipo 1 Neurológico, Tipo 2 Antiinflamatorio, Tipo 3 Metabólico, Tipo 4 Antidegenerativo y Tipo 5 Oncológico" class="w-full h-auto object-contain">
+            <span data-design-text-token="label-sm" class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-light-on-surface/75 text-light-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">zoom_in</span>
+              <span>Ampliar</span>
+            </span>
+          </button>
           <figcaption data-design-text-token="body-sm" class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">
             Nuestros 5 espectros medicinales 100% orgánicos (20 ml), cada uno acompañado de su dieta y protocolo de limpieza interna personalizado.
           </figcaption>
@@ -624,9 +630,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </div>
 
-      <div class="w-full aspect-[4/3] rounded-lg bg-light-surface-container-low overflow-hidden">
+      <button type="button" id="expand-modal-img-btn" aria-label="Ampliar imagen a pantalla completa" class="relative w-full aspect-[4/3] rounded-lg bg-light-surface-container-low overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-light-primary">
         <img id="modal-img" src alt class="w-full h-full object-contain">
-      </div>
+        <span data-design-text-token="label-sm" class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-light-on-surface/75 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">zoom_in</span>
+          <span>Ampliar</span>
+        </span>
+      </button>
 
       <p id="modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
         Descripción de la formulación.
@@ -648,6 +658,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-design-text-token="label-lg">Pedir por WhatsApp</span>
       </a>
     </div>
+  </div>
+
+  <!-- Full-Screen Mobile Image Lightbox -->
+  <div id="image-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 bg-light-on-surface/95 flex flex-col justify-between p-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs">
+      <p id="lightbox-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary truncate">
+        CANNANDIA
+      </p>
+      <button id="close-lightbox-btn" type="button" aria-label="Cerrar imagen ampliada" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest/20 text-light-on-primary hover:bg-light-surface-container-lowest/30 shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="lightbox-stage" class="flex-1 flex items-center justify-center overflow-auto py-gutter-xs">
+      <img id="lightbox-img" src alt style="touch-action: pinch-zoom;" class="w-full h-full max-h-[724px] object-contain" data-stitch-vh="max-h-[724px]===max-h-[82vh]">
+    </div>
+    <p data-design-text-token="label-sm" class="text-center font-label text-label-sm text-light-on-primary/75 pb-gutter-xs">
+      Pellizca para hacer zoom · Toca ✕ para cerrar
+    </p>
   </div>
 
   <script>
@@ -891,6 +919,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       closeModalBtn.addEventListener('click', closeModal);
       modal.addEventListener('click', function (e) {
         if (e.target === modal) closeModal();
+      });
+
+      var lightbox = document.getElementById('image-lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var closeLightboxBtn = document.getElementById('close-lightbox-btn');
+      var expandModalImgBtn = document.getElementById('expand-modal-img-btn');
+
+      function openLightbox(src, title, alt) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || title || 'Imagen ampliada CANNANDIA';
+        lightboxTitle.textContent = title || 'CANNANDIA';
+        lightbox.removeAttribute('hidden');
+      }
+
+      function closeLightbox() {
+        lightbox.setAttribute('hidden', '');
+      }
+
+      if (expandModalImgBtn) {
+        expandModalImgBtn.addEventListener('click', function () {
+          openLightbox(modalImg.src, modalTitle.textContent, modalImg.alt);
+        });
+      }
+
+      document.querySelectorAll('.open-lightbox-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var img = btn.querySelector('img');
+          if (!img) return;
+          openLightbox(img.src, btn.getAttribute('data-lightbox-title') || img.alt, img.alt);
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target.id === 'lightbox-stage') closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lightbox.hasAttribute('hidden')) closeLightbox();
       });
 
       if (window.location.pathname.indexOf('/screens/') === -1) {
