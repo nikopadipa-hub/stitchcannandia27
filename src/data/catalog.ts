@@ -2,13 +2,13 @@ export const WHATSAPP_NUMBER = '51984118322';
 export const WHATSAPP_DISPLAY = '+51 984 118 322';
 
 export const BRAND_LOGO_URL =
-  '/assets/aistudio/LOGO_CANNANDIA_SIN_FONDO_a0ccec8b.png';
+  './assets/aistudio/LOGO_CANNANDIA_SIN_FONDO_a0ccec8b.png';
 
 export const FIVE_SPECTRUMS_GUIDE_URL =
-  '/assets/aistudio/Captura_de_pantalla_2026-06-03_a_la_s__11.04.49_8b1f3740.png';
+  './assets/aistudio/Captura_de_pantalla_2026-06-03_a_la_s__11.04.49_8b1f3740.png';
 
 export const PAIN_CREAM_IMAGE_URL =
-  '/assets/aistudio/Crema_Cannandia_en_Paisaje_Andino_2f2d5fd0.png';
+  './assets/aistudio/Crema_Cannandia_en_Paisaje_Andino_2f2d5fd0.png';
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
     material: 'Apoyo: Ansiedad, estrés, insomnio, migrañas, neuropatías, Parkinson y Alzheimer',
     size: 'Formulación personalizada · Frasco gotero 20 ml',
     desc: 'Apoyo integral para el sistema nervioso y la salud mental. Formulación personalizada para acompañarte hacia el equilibrio físico, emocional y mental.',
-    img: '/assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.57.48_4681c7d7.png',
+    img: './assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.57.48_4681c7d7.png',
     imgAlt: 'Frasco gotero Espectro Tipo 1 Neurológico de 20ml',
     cropObjectPosition: 'object-[82%_40%]',
     whatsappMsg: 'Hola CANNANDIA, quisiera información sobre el Espectro Tipo 1 (Neurológico).',
@@ -102,7 +102,7 @@ export const PRODUCTS: Product[] = [
     material: 'Apoyo: Artritis, fibromialgia, lupus, psoriasis, colitis, dolor crónico y postoperatorio',
     size: 'Formulación personalizada · Frasco gotero 20 ml',
     desc: 'Ayuda a reducir la inflamación y el dolor crónico de forma natural, brindando alivio en procesos autoinmunes y articulares.',
-    img: '/assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.01_036b7426.png',
+    img: './assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.01_036b7426.png',
     imgAlt: 'Frasco gotero Espectro Tipo 2 Antiinflamatorio de 20ml',
     cropObjectPosition: 'object-[82%_40%]',
     whatsappMsg: 'Hola CANNANDIA, quisiera información sobre el Espectro Tipo 2 (Antiinflamatorio).',
@@ -120,7 +120,7 @@ export const PRODUCTS: Product[] = [
     material: 'Apoyo: Diabetes tipo 1 y 2, hipotiroidismo, SOP, endometriosis y menopausia',
     size: 'Formulación personalizada · Frasco gotero 20 ml',
     desc: 'Apoya el equilibrio metabólico y hormonal del organismo, acompañándote en cada etapa de tu vida.',
-    img: '/assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.13_3b2a17ee.png',
+    img: './assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.13_3b2a17ee.png',
     imgAlt: 'Frasco gotero Espectro Tipo 3 Metabólico de 20ml',
     cropObjectPosition: 'object-[82%_40%]',
     whatsappMsg: 'Hola CANNANDIA, quisiera información sobre el Espectro Tipo 3 (Metabólico).',
@@ -138,7 +138,7 @@ export const PRODUCTS: Product[] = [
     material: 'Apoyo: Salud cardiovascular, respiratoria, digestiva, articular y neurovisual',
     size: 'Formulación personalizada · Frasco gotero 20 ml',
     desc: 'Favorece la salud integral y el envejecimiento saludable: circulación, digestión, artrosis, lumbalgia y cuidado neurovisual.',
-    img: '/assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.23_ab01192f.png',
+    img: './assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.23_ab01192f.png',
     imgAlt: 'Frasco gotero Espectro Tipo 4 Antidegenerativo de 20ml',
     cropObjectPosition: 'object-[82%_40%]',
     whatsappMsg: 'Hola CANNANDIA, quisiera información sobre el Espectro Tipo 4 (Antidegenerativo).',
@@ -156,7 +156,7 @@ export const PRODUCTS: Product[] = [
     material: 'Apoyo: Control del dolor, náuseas y vómitos, apetito y soporte en quimioterapia',
     size: 'Formulación personalizada · Frasco gotero 20 ml',
     desc: 'Acompañamiento empático y profesional durante procesos oncológicos para aliviar molestias y mejorar la calidad de vida.',
-    img: '/assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.33_357229db.png',
+    img: './assets/aistudio/Copia_de_Captura_de_pantalla_2026-06-03_a_la_s__10.58.33_357229db.png',
     imgAlt: 'Frasco gotero Espectro Tipo 5 Oncológico de 20ml',
     cropObjectPosition: 'object-[82%_40%]',
     whatsappMsg: 'Hola CANNANDIA, quisiera información sobre el Espectro Tipo 5 (Oncológico).',
@@ -172,7 +172,7 @@ export const PRODUCTS: Product[] = [
     material: 'Extracto de cannabis y activos botánicos hidratantes',
     size: 'Frasco 50 ml · Todo tipo de piel',
     desc: 'Nutre, hidrata y protege la piel. Su fórmula natural ayuda a mantenerla suave, saludable y equilibrada.',
-    img: '/assets/aistudio/Crema_facial_dermocosmetica_dd179f89.png',
+    img: './assets/aistudio/Crema_facial_dermocosmetica_dd179f89.png',
     imgAlt: 'Crema Dermo Cosmética CANNANDIA de 50ml',
     whatsappMsg: 'Hola CANNANDIA, me interesa pedir la Crema Dermo Cosmética de 50ml.',
   },
@@ -187,7 +187,7 @@ export const PRODUCTS: Product[] = [
     material: 'Extracto de cannabis y antioxidantes naturales',
     size: 'Frasco 50 ml · Rostro y cuello',
     desc: 'Ayuda a mejorar la elasticidad y firmeza de la piel, atenuando los signos de la edad para una apariencia luminosa y revitalizada.',
-    img: '/assets/aistudio/Crema_facial_CANNANDIA_con_aloe_y_lavanda_27b914ea.png',
+    img: './assets/aistudio/Crema_facial_CANNANDIA_con_aloe_y_lavanda_27b914ea.png',
     imgAlt: 'Crema Anti-Aging CANNANDIA de 50ml',
     whatsappMsg: 'Hola CANNANDIA, me interesa pedir la Crema Anti-Aging de 50ml.',
   },
