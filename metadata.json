@@ -1,6 +1,0 @@
-{
-  "name": "CANNANDIA — Medicina Cannábica Integral",
-  "description": "Catálogo interactivo de formulaciones personalizadas, guía de dosificación, búsqueda por síntomas y consulta directa por WhatsApp de CANNANDIA.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
